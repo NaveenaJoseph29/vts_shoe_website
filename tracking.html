@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order_Completion page</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .order-box {
+            max-width: 380px;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+        }
+
+        /* Header */
+        .header {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Product */
+        .product img {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 15px 20px 55px;
+            background: #f6f6f6;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: #2e4f4a;
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon {
+            position: absolute;
+            left: -40px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2e4f4a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .step.inactive .icon {
+            background: #9fa6a5;
+        }
+
+        .step h6 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .step p {
+            font-size: 12px;
+            color: #555;
+            margin: 0;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <!--9.1 NAVBAR-->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <!-- LOGO -->
+            <a class="navbar-brand" href="#">
+                <img src="images/logo.jpg" alt="Logo" width="45" style="border-radius: 50%;">
+            </a>
+
+            <!-- TOGGLE -->
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- CONTENT -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <!-- SEARCH -->
+                <form class="search-wrapper mx-lg-4" id="searchBox">
+                    <i class="bi bi-search search-icon"></i>
+
+                    <input type="text" class="search-input" placeholder="Search here" onclick="activateSearch()"
+                        id="searchInput">
+
+                    <button type="button" class="close-btn" onclick="closeSearch()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </form>
+
+                <!-- MENU -->
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Log in</a>
+                    </li>
+                    <li class="nav-item cart-wrapper">
+                        <a class="nav-link" href="#">Cart
+                            <i class="bi bi-cart fs-5"></i>
+                            <span class="badge bg-white rounded-circle cart-badge">1</span>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- JS -->
+    <script>
+        const input = document.getElementById("searchInput");
+        const box = document.getElementById("searchBox");
+
+        function activateSearch() {
+            box.classList.add("active");
+            input.dataset.placeholder = input.placeholder;
+            input.placeholder = "";
+            input.focus();
+        }
+
+        function closeSearch() {
+            input.value = "";
+            input.placeholder = input.dataset.placeholder || "Search here";
+            box.classList.remove("active");
+        }
+    </script>
+
+
+    <!--9.2 NAVBARS-->
+    <section class="navbars-section">
+        <div class="container-fluid px-5">
+
+            <!-- Header -->
+            <div class="top-bar">
+                <div class="back-btn" id="backBtn">← Back</div>
+                <div class="brand-title">StepUp.in</div>
+            </div>
+
+            <div class="line"></div>
+
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg justify-content-center" style="background-color: transparent;">
+
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav gap-4">
+
+                        <!-- WOMENS -->
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-links" data-bs-toggle="dropdown">Womens</a>
+
+                            <div class="dropdown-menu mega-menu">
+                                <div class="row g-5">
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">New Arrivals</div>
+                                        <a>View all</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Sandals</div>
+                                        <a>View all</a>
+                                        <a>Flat</a>
+                                        <a>Flip Flop</a>
+                                        <a>Slider</a>
+                                        <a>Strappy</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Trainers</div>
+                                        <a>View all</a>
+                                        <a>Chunky</a>
+                                        <a>Lace Up</a>
+                                        <a>Slip On</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Canvas</div>
+                                        <a>View all</a>
+                                        <a>Lace Up</a>
+                                        <a>Slip On</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Shoes</div>
+                                        <a>View all</a>
+                                        <a>Ballerina</a>
+                                        <a>Brogue</a>
+                                        <a>Flat</a>
+                                        <a>Heel</a>
+                                        <a>Leather</a>
+                                        <a>Party</a>
+                                        <a>School</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Safety Footwear</div>
+                                        <a>View all</a>
+                                    </div>
+
+
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Boots</div>
+                                        <a>View all</a>
+                                        <a>Ankle</a>
+                                        <a>Biker</a>
+                                        <a>Heel</a>
+                                        <a>Knee High</a>
+                                        <a>Lace up</a>
+                                        <a>Leather</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Slippers</div>
+                                        <a class="view">View all</a>
+                                        <a>Easy Fasten</a>
+                                        <a>Full</a>
+                                        <a>Moccasin</a>
+                                        <a>Mule</a>
+                                        <a>Slipper Boots</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Mens -->
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-links" data-bs-toggle="dropdown">Mens</a>
+                            <div class="dropdown-menu mega-menu">
+                                <div class="row g-5">
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">New Arrivals</div>
+                                        <a>View all</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Sandals</div>
+                                        <a>View all</a>
+                                        <a>Flip Flop</a>
+                                        <a>Mule</a>
+                                        <a>Slider</a>
+                                        <a>Sport</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Trainers</div>
+                                        <a>View all</a>
+                                        <a>Easy</a>
+                                        <a>Fasten</a>
+
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Canvas</div>
+                                        <a>View all</a>
+                                        <a>Lace Up</a>
+                                        <a>Slip On</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Shoes</div>
+                                        <a>View all</a>
+                                        <a>Brogue</a>
+                                        <a>causal</a>
+                                        <a>Easy</a>
+                                        <a>Fasten</a>
+                                        <a>Lace up</a>
+                                        <a>Leather</a>
+                                        <a>Loafer</a>
+                                        <a>Oxford</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Safety Footwear</div>
+                                        <a>View all</a>
+                                        <a>Boots</a>
+                                        <a>shoes</a>
+                                        <a>Steel toe cap</a>
+                                        <a>Trainers</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Boots</div>
+                                        <a>View all</a>
+                                        <a>Ankle</a>
+                                        <a>Chelsa</a>
+                                        <a>Desert</a>
+                                        <a>Lace up</a>
+                                        <a>Leather</a>
+                                        <a>Pull on</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Slippers</div>
+                                        <a>View all</a>
+                                        <a>Full</a>
+                                        <a>Moccasin</a>
+                                        <a>Mule</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <!--Kids-->
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-links" data-bs-toggle="dropdown">Kids</a>
+                            <div class="dropdown-menu mega-menu">
+                                <div class="row g-5">
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Girls</div>
+                                        <a>View all</a>
+                                        <a>Sandals</a>
+                                        <a>Canvas</a>
+                                        <a>Trainers</a>
+                                        <a>Shoes</a>
+                                        <a>Boots</a>
+                                        <a>Wellies</a>
+                                        <a>Slippers</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Girls Trending</div>
+                                        <a>Save</a>
+                                        <a>New arrivals</a>
+                                        <a>Character footwear</a>
+                                        <a>Online exclusive</a>
+                                        <a>Back to school</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Back to schools</div>
+                                        <a>View all</a>
+                                        <a>Girls school shoes</a>
+                                        <a>Boys school shoes</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Canvas</div>
+                                        <a>View all</a>
+                                        <a>Lace Up</a>
+                                        <a>Slip On</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Boys</div>
+                                        <a>View all</a>
+                                        <a>Sandals</a>
+                                        <a>Canvas</a>
+                                        <a>Trainers</a>
+                                        <a>Shoes</a>
+                                        <a>Boots</a>
+                                        <a>Wellies</a>
+                                        <a>Slippers</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Safety Footwear</div>
+                                        <a>View all</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Boys Trending</div>
+                                        <a>SAVE</a>
+                                        <a>New arrivals</a>
+                                        <a>Character</a>
+                                        <a>exclusive</a>
+                                        <a>Online exclusive</a>
+                                        <a>Back to school</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">Slippers</div>
+                                        <a>Boys Slippers</a>
+                                        <a>Girls Slippers</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Brands-->
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-links" data-bs-toggle="dropdown">Brands</a>
+                            <div class="dropdown-menu mega-menu">
+                                <div class="row g-5">
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">D</div>
+                                        <a>Disney frozen</a>
+                                        <a>Disney stitch</a>
+                                        <a>Divaz</a>
+                                        <a>Dunlop</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">H</div>
+                                        <a>Heart</a>
+                                        <a>Heavenly feet</a>
+                                        <a>Hobos</a>
+                                        <a>Hush puppies</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">M</div>
+                                        <a>Marco</a>
+                                        <a>Lozzi</a>
+                                        <a>Marvel</a>
+                                        <a>Maya</a>
+                                        <a>grace</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">S</div>
+                                        <a>Skechers</a>
+                                        <a>Soft line</a>
+                                        <a>Softlites</a>
+                                        <a>Spider-man</a>
+                                        <a>Stone creek</a>
+                                        <a>Super mario</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">T</div>
+                                        <a>Totes isotoner</a>
+                                        <a>Trespass</a>
+                                        <a>Truffle</a>
+                                        <a>Trux</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">C</div>
+                                        <a>Comfort Plus</a>
+                                        <a>Comfy steps</a>
+                                        <a>Crocs</a>
+                                        <a>Cushion Walk</a>
+                                        <a>Knee High</a>
+                                        <a>Lace up</a>
+                                        <a>Leather</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">L</div>
+                                        <a>Lambretta</a>
+                                        <a>Lilley</a>
+                                        <a>LoL</a>
+                                        <a>Lotus</a>
+                                        <a>Lunar</a>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div class="mega-title">R</div>
+                                        <a>Red fish</a>
+                                        <a>Red level</a>
+                                        <a>Regatta</a>
+                                        <a>Rieker</a>
+                                        <a>Rocket Dog</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!--Offers-->
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-links" data-bs-toggle="dropdown">Offers</a>
+                            <div class="dropdown-menu mega-menu">
+                                <div class="row g-5">
+
+                                    <div class="col-md-2">
+                                        <a>SAVE</a>
+                                        <a>Two pairs for thousand</a>
+                                        <a>Clearance Outlet</a>
+                                        <a>Boot sale</a>
+                                        <a>View all Offers</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </nav>
+
+
+            <div class="line"></div>
+        </div>
+    </section>
+
+
+    <script>
+        const backBtn = document.getElementById('backBtn');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        dropdowns.forEach(drop => {
+            drop.addEventListener('show.bs.dropdown', () => {
+                backBtn.style.display = 'block';
+            });
+
+            drop.addEventListener('hide.bs.dropdown', () => {
+                backBtn.style.display = 'none';
+            });
+        });
+
+        backBtn.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-toggle').forEach(el => {
+                bootstrap.Dropdown.getOrCreateInstance(el).hide();
+            });
+            backBtn.style.display = 'none';
+        });
+    </script>
+
+    <!-- 9.3 TRACKING ORDER-->
+    <section class="tracking-order mt-5 mb-5">
+        <div class="order-box">
+
+            <!-- Header -->
+            <div class="header d-flex align-items-center gap-2">
+                <i class="fa fa-arrow-left"></i>
+                Your Order
+            </div>
+
+            <!-- Product Info -->
+            <div class="p-3 d-flex gap-3 product">
+                <img src="images/cart-1.png">
+                <div>
+                    <strong>Comfy Steps</strong><br>
+                    <small>Harlan Mens Tan Boat Shoe</small><br>
+                    <small class="text-muted">Exp: Delivery by sun, May 31</small>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+
+                <div class="step">
+                    <div class="icon"><i class="fa fa-cart-shopping"></i></div>
+                    <h6>Order Placed</h6>
+                    <p>May 21,2025 | 03:45 pm</p>
+                </div>
+
+                <div class="step">
+                    <div class="icon"><i class="fa fa-house"></i></div>
+                    <h6>Order Dispatched</h6>
+                    <p>May 22,2025 | 11:45 am</p>
+                </div>
+
+                <div class="step">
+                    <div class="icon"><i class="fa fa-truck"></i></div>
+                    <h6>Order in transit</h6>
+                    <p>Reached at Tenkasi,Post office</p>
+                </div>
+
+                <div class="step inactive">
+                    <div class="icon"><i class="fa fa-thumbs-up"></i></div>
+                    <h6>Delivered successfully</h6>
+                    <p>Not delivered yet</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9.4 FOOTER-->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+
+                <!-- Contact Us -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p>
+                        We’d love to hear from you!
+                        Landline : XXXXXXXXXX<br>
+                        Whatsapp : +91XXXXXXXXXX<br>
+                        Email : stepup@gmail.com<br>
+                        Address : 2/38, yyyyyyyyyy<br>
+                        Tenkasi, Tamilnadu, India.
+                    </p>
+                </div>
+
+                <!-- Shop -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Shop</h5>
+                    <ul>
+                        <li>New in</li>
+                        <li>Women</li>
+                        <li>Men</li>
+                        <li>Accessories</li>
+                        <li>Heels</li>
+                        <li>About us</li>
+                    </ul>
+                </div>
+
+                <!-- Info -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Info</h5>
+                    <ul>
+                        <li>Search</li>
+                        <li>Return & Exchange Policy</li>
+                        <li>Privacy Policy</li>
+                        <li>Terms of Service</li>
+                        <li>Shipping Policy</li>
+                        <li>Blogs</li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Social Media</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-meta"></i></a>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-12">
+                    <h5>Lets stay in touch !</h5>
+                    <p>Sign up for exclusive offers, original stories, events and more.</p>
+                    <label class="mb-2">Email id</label>
+                    <input type="email" class="form-control subscribe-input mb-3" placeholder="Enter your email">
+                    <button class="btn btn-light subscribe-btn px-4">Subscribe</button>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById("filterBtn").addEventListener("click", function () {
+            const filters = document.getElementById("filters");
+            filters.style.display = filters.style.display === "flex" ? "none" : "flex";
+        });
+    </script>
+</body>
+
+</html>
